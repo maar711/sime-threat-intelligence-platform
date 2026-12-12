@@ -25,6 +25,19 @@
 
 تستقبل هذه المنصة (`project_2`) تسليمات المشروع الأول، وتُصدّر حوادثها إلى المشروع الثالث عبر عقد `threat-incident.v1`.
 
+## لقطات من الواجهة
+
+<p align="center">
+  <img src="docs/screenshots/02-dashboard.png" width="49%" alt="لوحة القيادة" />
+  <img src="docs/screenshots/03-ai-model.png" width="49%" alt="نموذج كشف التهديدات" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/04-incidents.png" width="49%" alt="إدارة الحوادث" />
+  <img src="docs/screenshots/01-login.png" width="49%" alt="تسجيل الدخول" />
+</p>
+
+> لقطات مأخوذة من النسخة قيد التشغيل عبر Edge headless، بلا أخطاء console.
+
 ---
 
 ## لماذا منصة مستقلة؟
