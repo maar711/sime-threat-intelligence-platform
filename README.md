@@ -56,7 +56,12 @@ python app.py
 ```
 
 - الالتقاط المباشر يتطلب **Npcap** على Windows + حزمة **scapy** (مضمّنة في `requirements.txt`)، ويعمل باستمرار حتى تضغط إيقاف.
-- ملفات البيانات الضخمة والنموذج المدرّب غير مضمّنة في المستودع؛ راجع [`standalone-model/README.md`](standalone-model/README.md).
+- ملفات النموذج المدرّب مضمّنة (`soc_model_ensemble.joblib` و`soc_ids_v2/model.joblib`)، بينما البيانات الضخمة (`allFlows.csv`) غير مضمّنة؛ راجع [`standalone-model/README.md`](standalone-model/README.md).
+
+<p align="center">
+  <img src="standalone-model/docs/screenshots/01-dashboard.png" width="49%" alt="واجهة النموذج المستقل" />
+  <img src="standalone-model/docs/screenshots/02-live-capture.png" width="49%" alt="الالتقاط المباشر" />
+</p>
 
 ---
 

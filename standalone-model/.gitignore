@@ -5,6 +5,7 @@ legacy/
 
 # Legacy / unused artifacts
 isolation_forest_model.joblib
+!isolation_forest_model.joblib
 network_behavior_model.json
 soc_model_ensemble_legacy.joblib
 soc_ids_v2/iso_model.joblib

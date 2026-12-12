@@ -1,8 +1,19 @@
 # SOC IDS v2 — Threat Intel Platform
 
-> **ملاحظة المستودع:** هذا المجلد يحتوي **الكود المصدري فقط** لتطبيق النموذج المستقل (Flask). ملفات البيانات الضخمة (`allFlows.csv` ~27GB)، وملفات النموذج المدرّب (`.joblib` وملفات `binary_model.txt` / `multi_model.txt`)، وقاعدة البيانات والسجلات **غير مضمّنة**.
-> لتدريب النموذج استخدم `train_v2.py` مع مجموعة بياناتك ثم ضع الناتج بجانب `app.py`، أو استخدم نموذج منصة Threat Intelligence الأساسي.
+> **ملاحظة المستودع:** هذا المجلد يحتوي **الكود المصدري + ملفات النموذج المدرّب** لتطبيق النموذج المستقل (Flask): `soc_model_ensemble.joblib` و`isolation_forest_model.joblib` و`soc_ids_v2/model.joblib`.
+> ملفات البيانات الضخمة (`allFlows.csv` ~27GB) وملف `soc_ids_v2/iso_model.joblib` (108MB) وقاعدة البيانات والسجلات **غير مضمّنة**.
+> يمكن إعادة تدريب النموذج عبر `train_v2.py` مع مجموعة بياناتك، أو استخدام نموذج منصة Threat Intelligence الأساسي.
 > الالتقاط المباشر يتطلب **Npcap** على Windows + حزمة **scapy** (مضمّنة في `requirements.txt`).
+
+## لقطات من الواجهة
+
+<p align="center">
+  <img src="docs/screenshots/01-dashboard.png" width="49%" alt="لوحة التحكم" />
+  <img src="docs/screenshots/02-live-capture.png" width="49%" alt="الالتقاط المباشر" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/03-monitor.png" width="100%" alt="المراقبة اللحظية" />
+</p>
 
 منصة كشف تسلل شبكي على مستوى التدفق (NetFlow) مبنية على **LightGBM**، مع واجهة Flask عربية، وتقارير أمنية، وتكاملات SIEM / SOAR / XDR.
 
