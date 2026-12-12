@@ -40,6 +40,26 @@
 
 ---
 
+## تطبيق النموذج المستقل (Flask)
+
+الكود المصدري لتطبيق النموذج المستقل ذي الواجهة العربية والتقاط الشبكة المباشر متاح في [`standalone-model/`](standalone-model/):
+
+- واجهة Flask: لوحة تحكم، نموذج تنبؤ، تقارير، والـتـقاط مباشر.
+- API: `/api/status` · `/api/features` · `/api/predict` · `/api/live/interfaces|start|stop|results|stats`.
+- التشغيل:
+
+```bash
+cd standalone-model
+pip install -r requirements.txt
+python app.py
+# http://127.0.0.1:5000
+```
+
+- الالتقاط المباشر يتطلب **Npcap** على Windows + حزمة **scapy** (مضمّنة في `requirements.txt`)، ويعمل باستمرار حتى تضغط إيقاف.
+- ملفات البيانات الضخمة والنموذج المدرّب غير مضمّنة في المستودع؛ راجع [`standalone-model/README.md`](standalone-model/README.md).
+
+---
+
 ## لماذا منصة مستقلة؟
 
 هذا المشروع **لا يعيد بناء طبقة الجمع** في المشروع الأول. هو مستهلك رسمي (`project_2`) لعقد التسليم `handoff-event.v1` و`alert.v1`، ويستقبل البيانات بطريقتين:
