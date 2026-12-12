@@ -1,0 +1,452 @@
+{
+  "schema_version": 1,
+  "model_type": "lgbm",
+  "model_name": "LightGBM",
+  "feature_names": [
+    "td",
+    "sp",
+    "dp",
+    "stos",
+    "ipkt",
+    "ibyt",
+    "_in",
+    "out",
+    "sas",
+    "das",
+    "pr",
+    "_flag1",
+    "_flag2",
+    "_flag3",
+    "_flag4",
+    "_flag5",
+    "_flag6"
+  ],
+  "numeric_features": [
+    "td",
+    "sp",
+    "dp",
+    "stos",
+    "ipkt",
+    "ibyt",
+    "_in",
+    "out",
+    "sas",
+    "das"
+  ],
+  "categorical_features": [
+    "pr",
+    "_flag1",
+    "_flag2",
+    "_flag3",
+    "_flag4",
+    "_flag5",
+    "_flag6"
+  ],
+  "threshold": 0.46,
+  "metrics": {
+    "accuracy": 0.9942,
+    "precision": 0.9787,
+    "recall": 0.9943,
+    "f1_score": 0.9864,
+    "fpr": 0.0059,
+    "fnr": 0.0057,
+    "roc_auc": 0.9998,
+    "pr_auc": 0.9991,
+    "threshold": 0.46,
+    "confusion_matrix": {
+      "tn": 50125,
+      "fp": 295,
+      "fn": 78,
+      "tp": 13528
+    },
+    "total": 64026,
+    "normal": 50420,
+    "attack": 13606,
+    "per_attack_recall": {
+      "http_f": 0.9244,
+      "icmp_f": 0.945,
+      "icmp_smf": 0.9966,
+      "smtp_b": 1.0,
+      "tcp_land": 1.0,
+      "tcp_red_w": 0.9992,
+      "tcp_syn_f": 1.0,
+      "tcp_w32_w": 1.0,
+      "udp_0": 0.875,
+      "udp_f": 0.9793,
+      "udp_reaper_w": 1.0
+    },
+    "train_seconds": 7.58,
+    "model": "LightGBM"
+  },
+  "comparison": [
+    {
+      "accuracy": 0.9938,
+      "precision": 0.9809,
+      "recall": 0.9901,
+      "f1_score": 0.9854,
+      "fpr": 0.0052,
+      "fnr": 0.0099,
+      "roc_auc": 0.9998,
+      "pr_auc": 0.9991,
+      "threshold": 0.52,
+      "confusion_matrix": {
+        "tn": 50157,
+        "fp": 263,
+        "fn": 135,
+        "tp": 13471
+      },
+      "total": 64026,
+      "normal": 50420,
+      "attack": 13606,
+      "per_attack_recall": {
+        "http_f": 0.8924,
+        "icmp_f": 0.8807,
+        "icmp_smf": 0.9949,
+        "smtp_b": 0.8889,
+        "tcp_land": 1.0,
+        "tcp_red_w": 0.9991,
+        "tcp_syn_f": 1.0,
+        "tcp_w32_w": 0.9375,
+        "udp_0": 0.625,
+        "udp_f": 0.9638,
+        "udp_reaper_w": 0.7917
+      },
+      "train_seconds": 11.06,
+      "model": "HistGradientBoosting"
+    },
+    {
+      "accuracy": 0.9942,
+      "precision": 0.9787,
+      "recall": 0.9943,
+      "f1_score": 0.9864,
+      "fpr": 0.0059,
+      "fnr": 0.0057,
+      "roc_auc": 0.9998,
+      "pr_auc": 0.9991,
+      "threshold": 0.46,
+      "confusion_matrix": {
+        "tn": 50125,
+        "fp": 295,
+        "fn": 78,
+        "tp": 13528
+      },
+      "total": 64026,
+      "normal": 50420,
+      "attack": 13606,
+      "per_attack_recall": {
+        "http_f": 0.9244,
+        "icmp_f": 0.945,
+        "icmp_smf": 0.9966,
+        "smtp_b": 1.0,
+        "tcp_land": 1.0,
+        "tcp_red_w": 0.9992,
+        "tcp_syn_f": 1.0,
+        "tcp_w32_w": 1.0,
+        "udp_0": 0.875,
+        "udp_f": 0.9793,
+        "udp_reaper_w": 1.0
+      },
+      "train_seconds": 7.58,
+      "model": "LightGBM"
+    },
+    {
+      "accuracy": 0.9937,
+      "precision": 0.9758,
+      "recall": 0.9948,
+      "f1_score": 0.9852,
+      "fpr": 0.0066,
+      "fnr": 0.0052,
+      "roc_auc": 0.9997,
+      "pr_auc": 0.9987,
+      "threshold": 0.59,
+      "confusion_matrix": {
+        "tn": 50085,
+        "fp": 335,
+        "fn": 71,
+        "tp": 13535
+      },
+      "total": 64026,
+      "normal": 50420,
+      "attack": 13606,
+      "per_attack_recall": {
+        "http_f": 0.9506,
+        "icmp_f": 0.945,
+        "icmp_smf": 0.9966,
+        "smtp_b": 1.0,
+        "tcp_land": 0.9958,
+        "tcp_red_w": 0.9991,
+        "tcp_syn_f": 1.0,
+        "tcp_w32_w": 0.375,
+        "udp_0": 0.125,
+        "udp_f": 0.9897,
+        "udp_reaper_w": 0.9583
+      },
+      "train_seconds": 11.26,
+      "model": "RandomForest"
+    },
+    {
+      "accuracy": 0.9915,
+      "precision": 0.9781,
+      "recall": 0.9818,
+      "f1_score": 0.98,
+      "fpr": 0.0059,
+      "fnr": 0.0182,
+      "roc_auc": 0.998,
+      "pr_auc": 0.9913,
+      "threshold": 0.53,
+      "confusion_matrix": {
+        "tn": 50121,
+        "fp": 299,
+        "fn": 247,
+        "tp": 13359
+      },
+      "total": 64026,
+      "normal": 50420,
+      "attack": 13606,
+      "per_attack_recall": {
+        "http_f": 0.7122,
+        "icmp_f": 0.8716,
+        "icmp_smf": 0.9966,
+        "smtp_b": 1.0,
+        "tcp_land": 0.9645,
+        "tcp_red_w": 0.9984,
+        "tcp_syn_f": 0.9957,
+        "tcp_w32_w": 0.3125,
+        "udp_0": 0.625,
+        "udp_f": 0.9558,
+        "udp_reaper_w": 0.875
+      },
+      "train_seconds": 17.83,
+      "model": "ExtraTrees"
+    },
+    {
+      "accuracy": 0.7867,
+      "precision": 0.494,
+      "recall": 0.1547,
+      "f1_score": 0.2356,
+      "fpr": 0.0428,
+      "fnr": 0.8453,
+      "roc_auc": 0.8608,
+      "pr_auc": 0.4945,
+      "threshold": 0.87,
+      "confusion_matrix": {
+        "tn": 48264,
+        "fp": 2156,
+        "fn": 11501,
+        "tp": 2105
+      },
+      "total": 64026,
+      "normal": 50420,
+      "attack": 13606,
+      "per_attack_recall": {
+        "http_f": 0.0494,
+        "icmp_f": 0.0,
+        "icmp_smf": 0.0,
+        "smtp_b": 0.0,
+        "tcp_land": 0.0,
+        "tcp_red_w": 0.2418,
+        "tcp_syn_f": 0.0,
+        "tcp_w32_w": 0.0,
+        "udp_0": 0.0,
+        "udp_f": 0.0,
+        "udp_reaper_w": 0.0
+      },
+      "train_seconds": 2.85,
+      "model": "LogisticRegression"
+    },
+    {
+      "accuracy": 0.7496,
+      "precision": 0.046,
+      "recall": 0.009,
+      "f1_score": 0.0151,
+      "fpr": 0.0506,
+      "fnr": 0.991,
+      "roc_auc": 0.3632,
+      "pr_auc": 0.1634,
+      "threshold": 0.5405,
+      "confusion_matrix": {
+        "tn": 47870,
+        "fp": 2550,
+        "fn": 13483,
+        "tp": 123
+      },
+      "total": 64026,
+      "normal": 50420,
+      "attack": 13606,
+      "per_attack_recall": {
+        "http_f": 0.218,
+        "icmp_f": 0.2294,
+        "icmp_smf": 0.0,
+        "smtp_b": 0.0,
+        "tcp_land": 0.0167,
+        "tcp_red_w": 0.001,
+        "tcp_syn_f": 0.0,
+        "tcp_w32_w": 0.1875,
+        "udp_0": 0.375,
+        "udp_f": 0.0,
+        "udp_reaper_w": 0.0
+      },
+      "train_seconds": 4.39,
+      "model": "Isolation Forest (unsupervised)"
+    }
+  ],
+  "per_attack_recall": {
+    "http_f": 0.9244,
+    "icmp_f": 0.945,
+    "icmp_smf": 0.9966,
+    "smtp_b": 1.0,
+    "tcp_land": 1.0,
+    "tcp_red_w": 0.9992,
+    "tcp_syn_f": 1.0,
+    "tcp_w32_w": 1.0,
+    "udp_0": 0.875,
+    "udp_f": 0.9793,
+    "udp_reaper_w": 1.0
+  },
+  "top_features": [
+    {
+      "feature": "num__sp",
+      "importance": 5968.0
+    },
+    {
+      "feature": "num__ibyt",
+      "importance": 4773.0
+    },
+    {
+      "feature": "num__das",
+      "importance": 3075.0
+    },
+    {
+      "feature": "num__sas",
+      "importance": 2648.0
+    },
+    {
+      "feature": "num__dp",
+      "importance": 2624.0
+    },
+    {
+      "feature": "num__out",
+      "importance": 1973.0
+    },
+    {
+      "feature": "num__td",
+      "importance": 1724.0
+    },
+    {
+      "feature": "num___in",
+      "importance": 1557.0
+    },
+    {
+      "feature": "num__ipkt",
+      "importance": 976.0
+    },
+    {
+      "feature": "num__stos",
+      "importance": 536.0
+    },
+    {
+      "feature": "cat___flag5_s",
+      "importance": 406.0
+    },
+    {
+      "feature": "cat___flag4_r",
+      "importance": 197.0
+    },
+    {
+      "feature": "cat___flag6_.",
+      "importance": 189.0
+    },
+    {
+      "feature": "cat___flag5_.",
+      "importance": 176.0
+    },
+    {
+      "feature": "cat___flag2_.",
+      "importance": 173.0
+    },
+    {
+      "feature": "cat___flag6_f",
+      "importance": 158.0
+    },
+    {
+      "feature": "cat__pr_udp",
+      "importance": 144.0
+    },
+    {
+      "feature": "cat___flag4_.",
+      "importance": 135.0
+    },
+    {
+      "feature": "cat__pr_tcp",
+      "importance": 121.0
+    },
+    {
+      "feature": "cat___flag3_.",
+      "importance": 110.0
+    }
+  ],
+  "trained_at": "2026-12-08T05:34:04Z",
+  "dataset": "D:\\SOC + Late Folse Positive\\SIME\\SIME Projact\\threat-intel-platform\\ALLinONE\\allFlows.csv",
+  "sampling": {
+    "rows_scanned": 2400000,
+    "normal_sampled": 220000,
+    "attack_sampled": 94540,
+    "attack_type_counts": {
+      "tcp_syn_f": 35000,
+      "tcp_red_w": 35000,
+      "icmp_smf": 7195,
+      "tcp_land": 5683,
+      "http_f": 1280,
+      "tcp_w32_w": 1926,
+      "udp_f": 6880,
+      "smtp_b": 72,
+      "icmp_f": 1400,
+      "udp_reaper_w": 74,
+      "udp_0": 30
+    },
+    "windows": 80,
+    "rows_per_window": 30000,
+    "elapsed_seconds": 35.96
+  },
+  "preparation": {
+    "numeric_features": [
+      "td",
+      "sp",
+      "dp",
+      "stos",
+      "ipkt",
+      "ibyt",
+      "_in",
+      "out",
+      "sas",
+      "das"
+    ],
+    "categorical_features": [
+      "pr",
+      "_flag1",
+      "_flag2",
+      "_flag3",
+      "_flag4",
+      "_flag5",
+      "_flag6"
+    ],
+    "dropped_features": [
+      "fwd",
+      "opkt",
+      "obyt",
+      "cl",
+      "sl",
+      "al"
+    ],
+    "duplicate_rows_removed": 58438,
+    "feature_count": 17
+  },
+  "label_map": {
+    "0": "normal",
+    "1": "attack"
+  },
+  "notes": [
+    "Attack-derived indicator columns 64..82 were excluded to prevent label leakage.",
+    "The model expects nfdump/silk-style flow features and only scores events with sufficient feature coverage."
+  ]
+}

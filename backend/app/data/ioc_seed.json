@@ -1,0 +1,69 @@
+{
+  "version": "1.0",
+  "description": "Documentation-safe sample indicators (TEST-NET / example domains / EICAR hash). Replace with a real CTI feed in production.",
+  "items": [
+    {
+      "ioc_type": "ip",
+      "value": "203.0.113.66",
+      "source": "sample-feed",
+      "confidence": 90,
+      "severity": "high",
+      "tags": ["c2", "sample", "test-net"],
+      "description": "عنوان تجريبي من TEST-NET-3 يُستخدم لاختبار مطابقة IOC."
+    },
+    {
+      "ioc_type": "ip",
+      "value": "198.51.100.23",
+      "source": "sample-feed",
+      "confidence": 85,
+      "severity": "high",
+      "tags": ["scanner", "sample", "test-net"],
+      "description": "عنوان تجريبي من TEST-NET-2 لمحاكاة مصدر مسح."
+    },
+    {
+      "ioc_type": "domain",
+      "value": "malware.example.com",
+      "source": "sample-feed",
+      "confidence": 88,
+      "severity": "critical",
+      "tags": ["malware", "sample"],
+      "description": "نطاق تجريبي لمحاكاة اتصال ببرمجية خبيثة."
+    },
+    {
+      "ioc_type": "domain",
+      "value": "c2.example.net",
+      "source": "sample-feed",
+      "confidence": 92,
+      "severity": "critical",
+      "tags": ["c2", "sample"],
+      "description": "نطاق تجريبي لمحاكاة مركز قيادة وتحكم."
+    },
+    {
+      "ioc_type": "sha256",
+      "value": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+      "source": "sample-feed",
+      "confidence": 95,
+      "severity": "critical",
+      "tags": ["eicar", "test-file", "sample"],
+      "description": "بصمة SHA-256 لملف اختبار EICAR — آمنة للاستخدام في الاختبار."
+    },
+    {
+      "ioc_type": "url",
+      "value": "http://malware.example.com/payload.bin",
+      "source": "sample-feed",
+      "confidence": 87,
+      "severity": "high",
+      "tags": ["payload", "sample"],
+      "description": "رابط تجريبي لمحاكاة تنزيل حمولة."
+    },
+    {
+      "ioc_type": "email",
+      "value": "attacker@example.com",
+      "source": "sample-feed",
+      "confidence": 75,
+      "severity": "medium",
+      "tags": ["phishing", "sample"],
+      "description": "بريد تجريبي لمحاكاة مرسل تصيّد."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: p2-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-threat_intel}
+      POSTGRES_USER: ${POSTGRES_USER:-threat}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-in-production}
+    ports:
+      - "5433:5432"
+    volumes:
+      - p2-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-threat} -d ${POSTGRES_DB:-threat_intel}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ./backend
+    container_name: p2-api
+    env_file:
+      - .env
+    environment:
+      P2_DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-threat}:${POSTGRES_PASSWORD:-change-me-in-production}@postgres:5432/${POSTGRES_DB:-threat_intel}
+      P2_ENVIRONMENT: 
+      P2_CORS_ORIGINS: http://localhost:5273,http://127.0.0.1:5273
+    ports:
+      - "8100:8100"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - p2-backups:/app/backups
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8100/api/v1/health')\""]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: p2-frontend
+    ports:
+      - "5273:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  p2-pgdata:
+  p2-backups:

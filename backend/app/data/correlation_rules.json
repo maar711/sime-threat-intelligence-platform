@@ -1,0 +1,182 @@
+{
+  "version": "1.0",
+  "rules": [
+    {
+      "id": "corr-brute-force",
+      "name": "هجوم تخمين كلمات المرور",
+      "description": "سلسلة إخفاقات مصادقة متكررة من نفس عنوان المصدر خلال نافذة زمنية قصيرة.",
+      "severity": "high",
+      "risk": 82,
+      "mitre": ["T1110"],
+      "window_seconds": 300,
+      "group_by": "source_ip",
+      "threshold": 5,
+      "distinct_by": null,
+      "conditions": {
+        "actions": ["authentication_failure", "failed_login", "logon_failure", "auth_failure"],
+        "categories": ["authentication"],
+        "outcomes": ["failure"],
+        "text_any": ["failed password", "authentication failure", "invalid user", "failed login"]
+      },
+      "incident_title": "هجوم تخمين كلمات المرور من {entity}"
+    },
+    {
+      "id": "corr-suspicious-login-success",
+      "name": "نجاح دخول بعد إخفاقات متكررة",
+      "description": "دخول ناجح بعد ثلاث إخفاقات على الأقل — مؤشر على نجاح تخمين أو استخدام بيانات اعتماد مسروقة.",
+      "severity": "critical",
+      "risk": 94,
+      "mitre": ["T1078", "T1110"],
+      "window_seconds": 600,
+      "group_by": "user",
+      "threshold": 1,
+      "distinct_by": null,
+      "conditions": {
+        "actions": ["authentication_success", "logon_success", "login_success"],
+        "categories": ["authentication"],
+        "outcomes": ["success"]
+      },
+      "requires_prior": {
+        "actions": ["authentication_failure", "failed_login", "logon_failure", "auth_failure"],
+        "min_count": 3,
+        "window_seconds": 600
+      },
+      "incident_title": "دخول ناجح مشبوه للحساب {entity}"
+    },
+    {
+      "id": "corr-port-scan",
+      "name": "مسح منافذ",
+      "description": "اتصال بعدد كبير من المنافذ المختلفة من مصدر واحد خلال دقيقتين.",
+      "severity": "medium",
+      "risk": 68,
+      "mitre": ["T1046", "T1595"],
+      "window_seconds": 120,
+      "group_by": "source_ip",
+      "threshold": 12,
+      "distinct_by": "destination_port",
+      "conditions": {
+        "actions": ["network_connection", "firewall_deny", "connection_attempt", "connection"],
+        "categories": ["network"]
+      },
+      "incident_title": "مسح منافذ من {entity}"
+    },
+    {
+      "id": "corr-web-attack",
+      "name": "هجوم على تطبيق ويب",
+      "description": "مؤشرات حقن SQL أو XSS أو اجتياز مسار في سجلات خادم الويب.",
+      "severity": "high",
+      "risk": 88,
+      "mitre": ["T1190"],
+      "window_seconds": 300,
+      "group_by": "source_ip",
+      "threshold": 1,
+      "distinct_by": null,
+      "conditions": {
+        "categories": ["web"],
+        "text_any": ["sql injection", "union select", "xss", "path traversal", "../", "<script", "cmd.exe", "/etc/passwd", "rce"]
+      },
+      "incident_title": "محاولة استغلال تطبيق ويب من {entity}"
+    },
+    {
+      "id": "corr-malware",
+      "name": "برمجية خبيثة",
+      "description": "قاعدة مصدر تُصنّف الحدث كبرمجية خبيثة أو فدية.",
+      "severity": "critical",
+      "risk": 96,
+      "mitre": ["T1204", "T1486"],
+      "window_seconds": 900,
+      "group_by": "host",
+      "threshold": 1,
+      "distinct_by": null,
+      "conditions": {
+        "rule_groups": ["malware", "ransomware", "trojan", "virus", "rootkit"]
+      },
+      "incident_title": "برمجية خبيثة على {entity}"
+    },
+    {
+      "id": "corr-privilege-escalation",
+      "name": "تصعيد صلاحيات",
+      "description": "محاولة رفع صلاحيات أو استخدام sudo غير معتاد.",
+      "severity": "high",
+      "risk": 86,
+      "mitre": ["T1068"],
+      "window_seconds": 300,
+      "group_by": "host",
+      "threshold": 1,
+      "distinct_by": null,
+      "conditions": {
+        "rule_groups": ["privilege_escalation", "privesc", "sudo"],
+        "actions": ["privilege_escalation", "sudo"]
+      },
+      "incident_title": "تصعيد صلاحيات على {entity}"
+    },
+    {
+      "id": "corr-lateral-movement",
+      "name": "حركة جانبية",
+      "description": "حساب واحد يسجّل دخولاً إلى عدة مضيفين خلال نافذة قصيرة.",
+      "severity": "high",
+      "risk": 84,
+      "mitre": ["T1021"],
+      "window_seconds": 900,
+      "group_by": "user",
+      "threshold": 3,
+      "distinct_by": "host",
+      "conditions": {
+        "actions": ["remote_login", "smb_login", "rdp_login", "ssh_login"],
+        "categories": ["authentication", "network"]
+      },
+      "incident_title": "حركة جانبية محتملة للحساب {entity}"
+    },
+    {
+      "id": "corr-credential-dump",
+      "name": "سحب بيانات اعتماد",
+      "description": "مؤشرات Mimikatz أو الوصول إلى LSASS أو NTDS.",
+      "severity": "critical",
+      "risk": 95,
+      "mitre": ["T1003"],
+      "window_seconds": 900,
+      "group_by": "host",
+      "threshold": 1,
+      "distinct_by": null,
+      "conditions": {
+        "rule_groups": ["credential_access", "credential_dumping", "mimikatz", "lsass"]
+      },
+      "incident_title": "سحب بيانات اعتماد من {entity}"
+    },
+    {
+      "id": "corr-firewall-burst",
+      "name": "اندفاع رفض جدار الحماية",
+      "description": "عدد كبير من رفض الاتصالات من مصدر واحد — قد يكون مسحاً أو محاولة حجب خدمة.",
+      "severity": "medium",
+      "risk": 62,
+      "mitre": ["T1595", "T1498"],
+      "window_seconds": 60,
+      "group_by": "source_ip",
+      "threshold": 40,
+      "distinct_by": null,
+      "conditions": {
+        "categories": ["network"],
+        "actions": ["firewall_deny", "connection_denied", "deny"],
+        "outcomes": ["failure"]
+      },
+      "incident_title": "اندفاع رفض من {entity}"
+    },
+    {
+      "id": "corr-account-creation",
+      "name": "إنشاء حساب مشبوه",
+      "description": "إنشاء حساب جديد خارج نافذة التغيير المعتمدة.",
+      "severity": "high",
+      "risk": 80,
+      "mitre": ["T1136"],
+      "window_seconds": 600,
+      "group_by": "host",
+      "threshold": 1,
+      "distinct_by": null,
+      "conditions": {
+        "rule_groups": ["account_creation", "user_management"],
+        "text_any": ["useradd", "new user", "account created", "net user", "adduser"]
+      },
+      "incident_title": "إنشاء حساب على {entity}"
+    }
+  ]
+}
